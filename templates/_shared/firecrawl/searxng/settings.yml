@@ -27,3 +27,13 @@ search:
   formats:
     - html
     - json
+
+# Extra web engine so search isn't left to DuckDuckGo alone when Google
+# rate-limits. Upstream marks Mojeek inactive (proof-of-work captcha), but it
+# answers from here, so this overrides that. Startpage stays off: it returns
+# its captcha page and SearXNG fails to parse it. Brave stays off: its result
+# links are cloaked (searxng/searxng#6967).
+engines:
+  - name: mojeek
+    inactive: false
+    disabled: false
